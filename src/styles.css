@@ -81,6 +81,29 @@ body { background: radial-gradient(circle at top left, #13233d 0, #070b13 42rem)
 .checklist { margin: 0.35rem 0 0; padding-left: 1.2rem; color: #a9bddc; font-size: 0.8rem; line-height: 1.55; }
 .inspector-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
 .empty-state { color: #7188aa; font-style: italic; }
+.gta-panel { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 1px solid #20314d; }
+.gta-panel h3 { margin: 0.55rem 0 0; color: #c4b5fd; font-size: 0.78rem; }
+.gta-status {
+  margin: 0; padding: 0.55rem; border: 1px solid #273b5c; border-radius: 8px;
+  background: #0b1424; color: #9fb4d8; font-size: 0.76rem; line-height: 1.45; white-space: pre-line;
+}
+.gta-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.gta-input {
+  width: 100%; border: 1px solid #314565; border-radius: 8px; padding: 0.55rem 0.65rem;
+  background: #091220; color: #e2edff; font: inherit; font-size: 0.82rem; outline: none;
+}
+.gta-input:focus { border-color: #4cc2ff; box-shadow: 0 0 0 2px rgba(76, 194, 255, 0.15); }
+.gta-results { display: flex; flex-direction: column; gap: 0.42rem; max-height: 300px; overflow: auto; }
+.gta-result {
+  display: flex; flex-direction: column; gap: 0.38rem; padding: 0.55rem;
+  border: 1px solid #223754; border-radius: 9px; background: #0d1728;
+}
+.gta-result.compact { gap: 0.15rem; }
+.gta-result strong { color: #eff6ff; font-size: 0.8rem; overflow-wrap: anywhere; }
+.gta-result span { color: #8199bc; font-size: 0.7rem; line-height: 1.35; overflow-wrap: anywhere; }
+.gta-note { margin: 0; color: #93c5fd; font-size: 0.74rem; }
+.button.small { padding: 0.4rem 0.58rem; font-size: 0.75rem; border-radius: 7px; }
+.button:disabled { cursor: wait; opacity: 0.55; }
 .statusbar {
   display: flex; align-items: center; padding: 0 0.8rem; border-top: 1px solid #20314d;
   background: #070c15; color: #8ca3c7; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;

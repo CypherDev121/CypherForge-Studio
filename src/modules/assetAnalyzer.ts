@@ -35,7 +35,7 @@ function supportFor(extension: string): AssetSupport {
 function notesFor(record: Pick<AssetRecord, 'extension' | 'support' | 'name'>): string[] {
   const notes: string[] = [];
   if (record.support === 'rage-binary') {
-    notes.push('Format binaire RAGE détecté. Indexation possible, rendu direct non implémenté.');
+    notes.push('Format binaire RAGE détecté. Rendu local expérimental disponible pour les modèles, textures, ymap et ytyp.');
   }
   if (record.extension === '.ymap' || record.extension === '.ytyp') {
     notes.push('Vérifier la présence du _manifest.ymf dans le pack final.');

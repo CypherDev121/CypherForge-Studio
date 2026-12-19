@@ -9,3 +9,5 @@ Thumbs.db
 assets-private/
 samples/private/
 generated/
+tools/bin/
+.cache/

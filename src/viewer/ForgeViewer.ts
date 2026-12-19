@@ -18,10 +18,11 @@ export class ForgeViewer {
   constructor(container: HTMLElement) {
     this.container = container;
     this.scene.background = new THREE.Color(0x0b1020);
-    this.scene.fog = new THREE.Fog(0x0b1020, 40, 160);
+    this.scene.fog = new THREE.Fog(0x0b1020, 180, 1400);
 
-    this.camera = new THREE.PerspectiveCamera(55, 1, 0.05, 500);
-    this.camera.position.set(7, 5, 9);
+    this.camera = new THREE.PerspectiveCamera(55, 1, 0.05, 5000);
+    this.camera.up.set(0, 0, 1);
+    this.camera.position.set(7, -9, 5);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -30,9 +31,10 @@ export class ForgeViewer {
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
-    this.controls.target.set(0, 1, 0);
+    this.controls.target.set(0, 0, 1);
 
-    const grid = new THREE.GridHelper(80, 80, 0x345271, 0x1b2a3f);
+    const grid = new THREE.GridHelper(160, 80, 0x345271, 0x1b2a3f);
+    grid.rotation.x = Math.PI / 2;
     this.scene.add(grid);
     this.scene.add(new THREE.HemisphereLight(0xb8d8ff, 0x111827, 1.6));
 
@@ -54,7 +56,9 @@ export class ForgeViewer {
       let object: THREE.Object3D;
       if (extension === '.glb' || extension === '.gltf') {
         const gltf = await new GLTFLoader().loadAsync(url);
-        object = gltf.scene;
+        object = new THREE.Group();
+        object.rotation.x = Math.PI / 2;
+        object.add(gltf.scene);
       } else if (extension === '.obj') {
         object = await new OBJLoader().loadAsync(url);
       } else {
@@ -80,7 +84,7 @@ export class ForgeViewer {
     });
     const proxy = new THREE.Mesh(geometry, material);
     proxy.name = `proxy:${record.name}`;
-    proxy.position.set((Math.random() - 0.5) * 4, 0.9, (Math.random() - 0.5) * 4);
+    proxy.position.set((Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4, 0.9);
 
     const edges = new THREE.LineSegments(
       new THREE.EdgesGeometry(geometry),
@@ -91,8 +95,24 @@ export class ForgeViewer {
     this.focusObject(proxy);
   }
 
+  addObject(object: THREE.Object3D, replace = false): void {
+    if (replace) this.loadedRoot.clear();
+    this.prepareObject(object);
+    this.loadedRoot.add(object);
+    this.focusObject(object);
+  }
+
   clearLoaded(): void {
     this.loadedRoot.clear();
+  }
+
+  focusCamera(target: THREE.Vector3, offset: [number, number, number]): void {
+    this.controls.target.copy(target);
+    this.camera.position.copy(target).add(new THREE.Vector3(...offset));
+    this.camera.near = 0.03;
+    this.camera.far = Math.max(this.camera.far, 2000);
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
   }
 
   setWireframe(enabled: boolean): void {
@@ -124,15 +144,16 @@ export class ForgeViewer {
   }
 
   private focusObject(object: THREE.Object3D): void {
+    object.updateWorldMatrix(true, true);
     const box = new THREE.Box3().setFromObject(object);
     if (box.isEmpty()) return;
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3()).length();
     const distance = Math.max(size * 1.35, 4);
     this.controls.target.copy(center);
-    this.camera.position.copy(center).add(new THREE.Vector3(distance, distance * 0.65, distance));
+    this.camera.position.copy(center).add(new THREE.Vector3(distance, -distance * 1.2, distance * 0.75));
     this.camera.near = Math.max(distance / 1000, 0.01);
-    this.camera.far = Math.max(distance * 20, 200);
+    this.camera.far = Math.max(distance * 20, 1000);
     this.camera.updateProjectionMatrix();
     this.controls.update();
   }

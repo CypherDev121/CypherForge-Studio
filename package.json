@@ -1,0 +1,27 @@
+{
+  "name": "cypherforge-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Suite locale d'outils pour créer, inspecter et organiser des assets FiveM/GTA V.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "security:xss": "node tools/security/xss-audit.mjs",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "create:resource": "node tools/generate-resource.mjs",
+    "verify": "npm run security:xss && npm run build"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
